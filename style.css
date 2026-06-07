@@ -1,0 +1,113 @@
+body {
+  font-family: sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+
+input,
+button,
+textarea {
+  font-size: 16px;
+  padding: 6px 10px;
+  margin: 5px;
+}
+
+textarea {
+  width: 90%;
+  max-width: 700px;
+  height: 140px;
+}
+
+.choices,
+.result,
+.colorChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 20px;
+}
+
+.shape {
+  width: 90px;
+  height: 100px;
+  cursor: pointer;
+}
+
+.editShape {
+  width: 180px;
+  height: 190px;
+}
+
+.result .shape {
+  width: 60px;
+  height: 70px;
+  cursor: default;
+}
+
+.colorButton {
+  width: 70px;
+  height: 40px;
+  border: 3px solid black;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.selectedColor {
+  outline: 5px solid #555;
+}
+
+.editorBox {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 20px auto;
+  max-width: 560px;
+}
+
+.card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 560px;
+}
+
+.selectBox {
+  transform: scale(1.4);
+  margin-right: 8px;
+}
+
+.savedHexagonSvg {
+  width: 460px;
+  height: 440px;
+  display: block;
+  margin: 10px auto;
+}
+
+@media print {
+  h1,
+  input,
+  button,
+  textarea,
+  #status,
+  .choices,
+  .result,
+  .editorBox,
+  .selectBox,
+  .noPrint {
+    display: none !important;
+  }
+
+  body {
+    padding: 0;
+  }
+
+  .card {
+    page-break-inside: avoid;
+  }
+
+  body.print-selected .card:not(.printTarget) {
+    display: none !important;
+  }
+}
